@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>약국 타이쿤 : 약사의 연애는 조제 중</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="약국 타이쿤">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0e4f50">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="app.webmanifest">
+<style>
+.pwa{position:fixed;inset:0;z-index:2147483000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;box-sizing:border-box;text-align:center;background:#0e4f50;color:#fff8ec;font:18px/1.6 'Jua','Noto Sans KR',sans-serif;word-break:keep-all}
+.pwa img{width:88px;border-radius:20px}.pwa b{font-size:24px;font-weight:400}.pwa ol{margin:0;padding-left:1.4em;text-align:left}
+.pwa button{border:0;border-radius:99px;padding:10px 22px;font:inherit;font-size:16px;color:#fff8ec;background:rgba(255,255,255,.18)}
+@media (max-height:420px){.pwa{gap:8px;font-size:15px}.pwa img{width:52px;border-radius:12px}.pwa b{font-size:20px}}
+#stuck.on{display:flex}
+#install.on{display:flex;z-index:2147483001}
+</style>
+<script>
+// claude.ai 저장(클라우드)은 여기 없으니 기다리지 않는다
+window.claude = { use: async () => null }; window.PT_PWA = 1;   // PT_PWA: 진짜 claude.ai가 아니라는 표시(건의함이 바로 보내게)
+// 인터넷이 끊겨 파일을 못 받으면 불러오는 화면에서 멈춘다 → 한 번은 저절로, 그다음은 버튼으로 다시 연다
+window.ptStuck = () => {
+  if (window.ptGame || document.getElementById('pt-lang')) return;
+  let n = 1; try { n = +sessionStorage.getItem('pt-retry') || 0; sessionStorage.setItem('pt-retry', n + 1); } catch (e) {}
+  if (n < 1) return setTimeout(() => location.reload(), 1500);
+  document.getElementById('stuck').classList.add('on');
+};
+setTimeout(() => ptStuck(), 40000);
+</script>
+<link href="vendor/fonts/fonts.css" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#game{width:100%;height:100%}
+#loading{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(3.2*var(--vh));overflow:hidden;background:#0e4f50;color:#fff8ec;font:clamp(15px,calc(3*var(--vh)),21px)/1.4 'Jua','Noto Sans KR',sans-serif;transition:opacity .45s}
+#loading .lb{position:absolute;inset:-30px;background:url(art/bg_bomnal.webp?v=e81d2a) center/cover;filter:blur(8px) brightness(.6) saturate(1.1)}
+#loading .ll{position:relative;width:min(calc(60*var(--vw)),560px);max-height:calc(36*var(--vh));object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,30,32,.45))}
+#loading .lbar{position:relative;width:min(calc(46*var(--vw)),340px);height:18px;border-radius:99px;background:rgba(255,255,255,.2);box-shadow:0 0 0 3px #fff,0 4px 10px rgba(0,0,0,.3);overflow:hidden}
+#loading .lbar i{display:block;height:100%;width:6%;border-radius:99px;background:linear-gradient(180deg,#ff8db0,#e0507e 60%,#c93d6b);box-shadow:inset 0 3px 0 rgba(255,255,255,.45);transition:width .25s}
+#loading .lt{position:relative;text-shadow:0 2px 4px rgba(0,0,0,.5)}
+canvas{display:block}
+/* 늘 가로로만: 터치 화면이 세로면 게임이 뜨기 전 화면도 90도 눕힌다 (게임은 src/fitscreen.js). --vw·--vh는 눕힌 방향에서 본 화면의 1% */
+:root{--vw:1vw;--vh:1vh}
+@media (display-mode:standalone){#loading{inset:0 auto auto 0;width:100lvw;height:100lvh}html #pt-lang{inset:0 auto auto 0;width:100lvw;height:100lvh}}
+@media (orientation:portrait) and (pointer:coarse){:root{--vw:1vh;--vh:1vw}
+html #loading,html #pt-lang{inset:0 auto auto 100%;width:100vh;width:100dvh;height:100vw;transform:rotate(90deg);transform-origin:0 0}}
+@media (orientation:portrait) and (pointer:coarse) and (display-mode:standalone){html #loading,html #pt-lang{width:100lvh}}
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+#game{position:fixed;top:max(env(safe-area-inset-top),var(--safe-area-inset-top,0px));bottom:max(env(safe-area-inset-bottom),var(--safe-area-inset-bottom,0px));left:max(env(safe-area-inset-left),var(--safe-area-inset-left,0px));right:max(env(safe-area-inset-right),var(--safe-area-inset-right,0px));width:auto;height:auto}
+</style>
+<!--preload-->
+<link rel="preload" as="fetch" crossorigin href="art/early.json?v=9u2gs5">
+<link rel="modulepreload" href="art/manifest.js">
+<link rel="modulepreload" href="data/achievements.js">
+<link rel="modulepreload" href="data/balance.js">
+<link rel="modulepreload" href="data/dates4.js">
+<link rel="modulepreload" href="data/endless.js">
+<link rel="modulepreload" href="data/events.js">
+<link rel="modulepreload" href="data/events4.js">
+<link rel="modulepreload" href="data/giftpref.js">
+<link rel="modulepreload" href="data/incidents4.js">
+<link rel="modulepreload" href="data/items.js">
+<link rel="modulepreload" href="data/layout.js">
+<link rel="modulepreload" href="data/layout3.js">
+<link rel="modulepreload" href="data/letters.js">
+<link rel="modulepreload" href="data/life.js">
+<link rel="modulepreload" href="data/love.js">
+<link rel="modulepreload" href="data/music.js">
+<link rel="modulepreload" href="data/partners.js">
+<link rel="modulepreload" href="data/partnersF.js">
+<link rel="modulepreload" href="data/people4.js">
+<link rel="modulepreload" href="data/reviews.js">
+<link rel="modulepreload" href="data/shop.js">
+<link rel="modulepreload" href="data/staff.js">
+<link rel="modulepreload" href="data/stages.js">
+<link rel="modulepreload" href="data/story/chaea.js">
+<link rel="modulepreload" href="data/story/chorong.js">
+<link rel="modulepreload" href="data/story/dasom.js">
+<link rel="modulepreload" href="data/story/ethan.js">
+<link rel="modulepreload" href="data/story/geonwoo.js">
+<link rel="modulepreload" href="data/story/haejun.js">
+<link rel="modulepreload" href="data/story/hansol.js">
+<link rel="modulepreload" href="data/story/hayun.js">
+<link rel="modulepreload" href="data/story/hyunseo.js">
+<link rel="modulepreload" href="data/story/index.js">
+<link rel="modulepreload" href="data/story/intro.js">
+<link rel="modulepreload" href="data/story/introF.js">
+<link rel="modulepreload" href="data/story/jeongwoo.js">
+<link rel="modulepreload" href="data/story/jihan.js">
+<link rel="modulepreload" href="data/story/jiwoo.js">
+<link rel="modulepreload" href="data/story/life.js">
+<link rel="modulepreload" href="data/story/lifeF.js">
+<link rel="modulepreload" href="data/story/newlywed.js">
+<link rel="modulepreload" href="data/story/partners1.js">
+<link rel="modulepreload" href="data/story/partners2.js">
+<link rel="modulepreload" href="data/story/partnersF1.js">
+<link rel="modulepreload" href="data/story/partnersF2.js">
+<link rel="modulepreload" href="data/story/reunion.js">
+<link rel="modulepreload" href="data/story/reunionF.js">
+<link rel="modulepreload" href="data/story/seojin.js">
+<link rel="modulepreload" href="data/story/sophie.js">
+<link rel="modulepreload" href="data/story/stage3.js">
+<link rel="modulepreload" href="data/story/stage4.js">
+<link rel="modulepreload" href="data/story/taemin.js">
+<link rel="modulepreload" href="data/story/texts.js">
+<link rel="modulepreload" href="data/story/yubin.js">
+<link rel="modulepreload" href="data/story/yunho.js">
+<link rel="modulepreload" href="data/story/yunseul.js">
+<link rel="modulepreload" href="i18n/ko.js">
+<link rel="modulepreload" href="src/achview.js">
+<link rel="modulepreload" href="src/ads.js">
+<link rel="modulepreload" href="src/app.js">
+<link rel="modulepreload" href="src/art.js">
+<link rel="modulepreload" href="src/art4.js">
+<link rel="modulepreload" href="src/art5.js">
+<link rel="modulepreload" href="src/artback.js">
+<link rel="modulepreload" href="src/artfiles.js">
+<link rel="modulepreload" href="src/artkeys.js">
+<link rel="modulepreload" href="src/artneeds.js">
+<link rel="modulepreload" href="src/audio.js">
+<link rel="modulepreload" href="src/autopause.js">
+<link rel="modulepreload" href="src/coach.js">
+<link rel="modulepreload" href="src/dev.js">
+<link rel="modulepreload" href="src/doublebtn.js">
+<link rel="modulepreload" href="src/feedback.js">
+<link rel="modulepreload" href="src/fitscreen.js">
+<link rel="modulepreload" href="src/gender.js">
+<link rel="modulepreload" href="src/helpbook.js">
+<link rel="modulepreload" href="src/hires.js">
+<link rel="modulepreload" href="src/i18n.js">
+<link rel="modulepreload" href="src/juice.js">
+<link rel="modulepreload" href="src/keypad.js">
+<link rel="modulepreload" href="src/langdata.js">
+<link rel="modulepreload" href="src/langpick.js">
+<link rel="modulepreload" href="src/lifeNote.js">
+<link rel="modulepreload" href="src/loadscreen.js">
+<link rel="modulepreload" href="src/mailview.js">
+<link rel="modulepreload" href="src/nighttext.js">
+<link rel="modulepreload" href="src/payshop.js">
+<link rel="modulepreload" href="src/perf.js">
+<link rel="modulepreload" href="src/pills.js">
+<link rel="modulepreload" href="src/rank.js">
+<link rel="modulepreload" href="src/reviewpanel.js">
+<link rel="modulepreload" href="src/scenes/Album.js">
+<link rel="modulepreload" href="src/scenes/Ending.js">
+<link rel="modulepreload" href="src/scenes/Endless.js">
+<link rel="modulepreload" href="src/scenes/Life.js">
+<link rel="modulepreload" href="src/scenes/Plan4.js">
+<link rel="modulepreload" href="src/scenes/Play.js">
+<link rel="modulepreload" href="src/scenes/PlayTop.js">
+<link rel="modulepreload" href="src/scenes/Prep.js">
+<link rel="modulepreload" href="src/scenes/Result.js">
+<link rel="modulepreload" href="src/scenes/Slots.js">
+<link rel="modulepreload" href="src/scenes/Story.js">
+<link rel="modulepreload" href="src/scenes/Title.js">
+<link rel="modulepreload" href="src/scenes/Week4.js">
+<link rel="modulepreload" href="src/settings.js">
+<link rel="modulepreload" href="src/sharecard.js">
+<link rel="modulepreload" href="src/shopfx.js">
+<link rel="modulepreload" href="src/store.js">
+<link rel="modulepreload" href="src/systems/achieve.js">
+<link rel="modulepreload" href="src/systems/album.js">
+<link rel="modulepreload" href="src/systems/command.js">
+<link rel="modulepreload" href="src/systems/customers.js">
+<link rel="modulepreload" href="src/systems/economy.js">
+<link rel="modulepreload" href="src/systems/firsts.js">
+<link rel="modulepreload" href="src/systems/focus.js">
+<link rel="modulepreload" href="src/systems/goals.js">
+<link rel="modulepreload" href="src/systems/grid.js">
+<link rel="modulepreload" href="src/systems/guide.js">
+<link rel="modulepreload" href="src/systems/hr.js">
+<link rel="modulepreload" href="src/systems/life.js">
+<link rel="modulepreload" href="src/systems/life22.js">
+<link rel="modulepreload" href="src/systems/love.js">
+<link rel="modulepreload" href="src/systems/mail.js">
+<link rel="modulepreload" href="src/systems/market.js">
+<link rel="modulepreload" href="src/systems/mom.js">
+<link rel="modulepreload" href="src/systems/move.js">
+<link rel="modulepreload" href="src/systems/reviews.js">
+<link rel="modulepreload" href="src/systems/staff.js">
+<link rel="modulepreload" href="src/systems/stock.js">
+<link rel="modulepreload" href="src/systems/tour.js">
+<link rel="modulepreload" href="src/systems/tutorial.js">
+<link rel="modulepreload" href="src/systems/weather.js">
+<link rel="modulepreload" href="src/systems/week.js">
+<link rel="modulepreload" href="src/ui.js">
+<link rel="modulepreload" href="src/vipshop.js">
+<link rel="modulepreload" href="src/weatherfx.js">
+<!--/preload-->
+</head>
+<body>
+<div id="loading"><div class="lb"></div><img class="ll" alt=""><div class="lbar"><i></i></div><div class="lt">약국 문 여는 중…</div></div>
+<script>try{var s=JSON.parse(localStorage.getItem('pharmacy-tycoon-settings')||'{}'),l=s.lang||(/^en/i.test(navigator.language)?'en':'ko'),d=document.getElementById('loading');d.querySelector('.ll').src='art/logo_'+l+(l==='en'?'.webp?v=61ec9b':'.webp?v=3a8a30');if(!s.lang){var k=document.createElement('link');k.rel='modulepreload';k.href='src/logodata.js';document.head.appendChild(k)}if(l==='en')d.querySelector('.lt').textContent='Opening the pharmacy…'}catch(e){}</script>
+<div id="game"></div>
+<div id="stuck" class="pwa"><b>게임을 불러오지 못했어요</b><div>인터넷 연결을 확인하고 다시 눌러 주세요.</div><button type="button" onclick="location.reload()">다시 불러오기</button></div>
+<div id="install" class="pwa"><img src="icon-180.png" alt=""><b>홈 화면에 추가하고 시작해요</b><div id="how"></div><button type="button">설치하지 않고 그냥 할게요</button></div>
+<script>
+(() => {
+  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua), app = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  const box = document.getElementById('install');
+  // 홈 화면 앱과 사파리는 기록을 따로 저장한다 → 시작하기 전에 먼저 설치하게 한다
+  if (ios && !app) {
+    const inApp = /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua);
+    document.getElementById('how').innerHTML = inApp
+      ? '지금은 다른 앱 안에서 열렸어요.<br>메뉴에서 <u>Safari로 열기</u>를 누른 뒤 다시 와 주세요.'
+      : '<ol><li>사파리의 <u>공유</u> 버튼을 눌러요. 안 보이면 ⋯ 버튼 안에 있어요</li><li><u>홈 화면에 추가</u>를 눌러요</li><li>홈 화면의 알약 아이콘으로 열어요</li></ol>';
+    box.classList.add('on');
+    box.querySelector('button').onclick = () => box.classList.remove('on');
+  }
+  navigator.storage?.persist?.().catch(() => {});
+  // 게임이 먼저 열리게, 폰에 저장하기는 타이틀이 나온 뒤(늦어도 20초)에 시작한다
+  const t0 = Date.now(), wait = async () => { while (Date.now() - t0 < 20000 && !(window.ptGame && document.getElementById('loading')?.style.opacity === '0')) await new Promise(r => setTimeout(r, 500)); };
+  if ('serviceWorker' in navigator) wait().then(async () => {
+    try { if (window.ptGame) sessionStorage.removeItem('pt-retry'); } catch (e) {}
+    try {
+      const had = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!had || window.ptNew) return; window.ptNew = 1;
+        const go = () => { const s = window.ptGame?.scene.getScenes(true) || [], x = s[0]; if (s.length === 1 && x.scene.key === 'Title' && !x.settingsBox && !x.fbBox && !x.vipShop && !x.achBox) location.reload(); };
+        go(); setInterval(go, 1500);
+      });
+      const r = await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}); });
+    } catch (e) {}
+  });
+})();
+</script>
+<script src="vendor/phaser.min.js"></script>
+<script type="module" src="src/main.js" onerror="ptStuck()"></script>
+</body>
+</html>

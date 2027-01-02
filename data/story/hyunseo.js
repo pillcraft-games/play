@@ -1,0 +1,230 @@
+// 현서 루트 대본 (아파트 단지 상가 약국 손님 히로인, 32세 호텔 요리사). 형식은 chorong.js와 같음
+// 인물: hyunseo_n 기본 · hyunseo_s 웃음 · hyunseo_x 놀람 · hyunseo_b 부끄러움
+//       jeongsuk_n/s/x 정숙 여사 (현서 엄마, 약국 단골)
+
+export const HYUNSEO_WHO = { hyunseo: '현서', jeongsuk: '정숙 여사' };
+
+export const HYUNSEO = {
+  hs1: [
+    { cap: '1화', sub: '엄마의 주선' },
+    { bg: 'bg_closing', l: 'hero_n', r: null },
+    { t: '마감 직전. 단골 정숙 여사님이 들어왔다. 누군가의 손목을 꽉 붙잡은 채로.' },
+    { r: 'jeongsuk_s', who: 'jeongsuk', t: '약사 양반! 내가 말한 우리 딸, 드디어 데려왔어!' },
+    { l: 'hero_x', who: 'hero', t: '네, 네?' },
+    { r: 'hyunseo_n', who: 'hyunseo', t: '…엄마. 연고 사러 간다며.' },
+    { if: 'hyunseo.firstServed',
+      then: [
+        { l: 'hero_n', who: 'hero', t: '아, 아까 화상 연고 사 가신 분…?' },
+        { r: 'hyunseo_x', who: 'hyunseo', t: '…네. 그게 우리 엄마 작전이었을 줄은 몰랐죠.' },
+      ],
+      else: [
+        { l: 'hero_n', who: 'hero', t: '아까 오셨다가 줄이 길어서 그냥 가셨던…?' },
+        { r: 'hyunseo_n', who: 'hyunseo', t: '…네. 근데 다시 끌려왔네요.' },
+      ] },
+    { r: 'jeongsuk_s', who: 'jeongsuk', t: '우리 현서, 호텔 레스토랑 요리사야! 서른둘! 요리 솜씨는 내가 보증해!' },
+    { r: 'hyunseo_x', who: 'hyunseo', t: '엄마!!', shake: true },
+    { t: '그녀의 손등에 빨갛게 덴 자국이 보였다. 손가락엔 밴드가 두 개.' },
+    { choice: [
+      { t: '"손부터 좀 볼게요. 화상은 처음 처치가 중요해요"', then: [
+        { aff: 6 },
+        { l: 'hero_n', who: 'hero', t: '흐르는 찬물에 충분히 식히고, 겔은 얇게 펴 바르세요. 물집은 터뜨리지 말고요.' },
+        { r: 'hyunseo_x', who: 'hyunseo', t: '…우리 주방장님보다 잔소리 잘하시네.' },
+        { r: 'hyunseo_n', who: 'hyunseo', t: '근데, 알아듣기 쉽네요. 고마워요.' },
+      ] },
+      { t: '"어머님이 혈압약 받으실 때마다 자랑하던 그 따님이시구나"', then: [
+        { aff: 3 },
+        { r: 'jeongsuk_s', who: 'jeongsuk', t: '그치! 내가 맨날 얘기했잖아!' },
+        { r: 'hyunseo_n', who: 'hyunseo', t: '…엄마는 대체 약국 와서 무슨 얘길 하는 거야.' },
+      ] },
+      { t: '"요리사시면 맛있는 거 많이 드시겠네요"', then: [
+        { aff: 0 },
+        { r: 'hyunseo_n', who: 'hyunseo', t: '요리사는 퇴근하면 라면 먹어요.' },
+        { l: 'hero_x', who: 'hero', t: '(…대화 실패.)' },
+      ] },
+    ] },
+    { r: 'jeongsuk_s', who: 'jeongsuk', t: '둘이 잘 어울리네~ 난 먼저 간다! 현서야, 천천히 와!' },
+    { r: 'hyunseo_x', who: 'hyunseo', t: '엄마! …진짜 가 버렸어.' },
+    { t: '어색한 침묵. 냉장고 돌아가는 소리만 들렸다.' },
+    { r: 'hyunseo_n', who: 'hyunseo', t: '…죄송해요. 우리 엄마, 요즘 저 결혼시키는 게 인생 목표라서.' },
+    { l: 'hero_s', who: 'hero', t: '저희 엄마도 전화할 때마다 "장가는?" 해요.' },
+    { r: 'hyunseo_s', who: 'hyunseo', t: '…푸흡. 우리 동지네요.' },
+    { r: 'hyunseo_n', who: 'hyunseo', t: '현서예요. 손 다치면 또 올게요. 엄마 말고, 제 발로.' },
+    { fx: 'heart' },
+    { l: 'hero_n', r: null, t: '그녀가 나간 뒤에도 약국엔 은은한 버터 냄새가 남아 있었다.' },
+    { cap: '♥ 현서와 만났다', sub: '현서가 이틀에 한 번쯤 약국에 들러요. 잘 챙겨 주면 호감도가 올라요' },
+  ],
+
+  hs2: [
+    { cap: '2화', sub: '새벽 주방' },
+    { bg: 'bg_kitchen', l: 'hero_n', r: null },
+    { t: '새벽 5시. 도매상에 급한 약을 받으러 갔다 오는 길, 호텔 뒷문 앞에서 현서와 마주쳤다.' },
+    { r: 'hyunseo_x', who: 'hyunseo', t: '약사님? 이 시간에 여긴 웬일이에요?' },
+    { l: 'hero_n', who: 'hero', t: '약 받으러 갔다 오는 길이요. 현서 씨는… 벌써 출근이에요?' },
+    { r: 'hyunseo_n', who: 'hyunseo', t: '조식 담당이라서요. 매일 4시 반에 나와요.' },
+    { t: '그녀가 손목을 주무르며 웃었다. 손목엔 파스가 붙어 있었다.' },
+    { r: 'hyunseo_n', who: 'hyunseo', t: '다음 달에 수셰프 승진 시험이 있어요. 팬을 하루 종일 돌리다 보니까 손목이 좀.' },
+    { r: 'hyunseo_s', who: 'hyunseo', t: '근데 재밌어요. 오늘 소스는 버터를 3초 늦게 넣어 볼 거예요. 그럼 맛이 완전 달라지거든요.' },
+    { l: 'hero_s', t: '요리 얘기를 할 때 그녀의 눈이 반짝였다. 약국에서 보던 무뚝뚝한 얼굴과는 딴판이었다.' },
+    { choice: [
+      { t: '"손목은 쉬는 시간마다 이렇게 풀어 주세요"', then: [
+        { aff: 6 },
+        { l: 'hero_n', who: 'hero', t: '팔을 앞으로 쭉, 손끝을 몸 쪽으로 당겨서 10초. 파스는 하루 넘기지 말고 갈아 주시고요.' },
+        { r: 'hyunseo_b', who: 'hyunseo', t: '…이렇게요? 아, 시원하다.' },
+        { r: 'hyunseo_s', who: 'hyunseo', t: '약사님, 은근 쓸모 있는 사람이네요.' },
+      ] },
+      { t: '"버터 3초 차이를 알아요? 대단하다"', then: [
+        { aff: 3 },
+        { r: 'hyunseo_s', who: 'hyunseo', t: '약사님도 시럽 0.5mL 차이 알잖아요. 똑같은 거예요.' },
+        { l: 'hero_s', who: 'hero', t: '…그렇게 말하니까 멋있네요, 우리 둘 다.' },
+      ] },
+      { t: '"새벽 4시 반이면… 저는 꿈나라인데"', then: [
+        { aff: 0 },
+        { r: 'hyunseo_n', who: 'hyunseo', t: '부럽네요. 그럼 꿈나라로 돌아가세요.' },
+        { l: 'hero_x', who: 'hero', t: '(차갑다….)' },
+      ] },
+    ] },
+    { r: 'hyunseo_n', who: 'hyunseo', t: '이제 들어가야 해요. 늦으면 셰프님한테 혼나요.' },
+    { r: 'hyunseo_b', who: 'hyunseo', t: '…약사님. 시험 붙으면, 제일 먼저 만든 소스 맛 보여 줄게요.' },
+    { fx: 'blush' },
+    { l: 'hero_n', r: null, t: '호텔 뒷문이 닫혔다. 새벽 공기 속에 버터 냄새가 조금 남았다.' },
+  ],
+
+  hs3: [
+    { cap: '3화', sub: '엄마와의 싸움' },
+    { bg: 'bg_night', l: 'hero_n', r: null },
+    { t: '마감 후. 셔터를 내리는데 약국 앞에서 큰 소리가 났다.' },
+    { r: 'jeongsuk_x', who: 'jeongsuk', t: '그러니까 언제까지 남의 주방에서 새벽에 나갈 거냐고!', shake: true },
+    { r: 'hyunseo_x', who: 'hyunseo', t: '남의 주방 아니야! 내가 좋아서 하는 거라고!' },
+    { r: 'jeongsuk_n', who: 'jeongsuk', t: '서른둘이야, 서른둘! 엄마 친구 딸들은 다 애가 둘이야!' },
+    { r: 'hyunseo_n', who: 'hyunseo', t: '…언젠간 내 식당 할 거야. 작아도 내 이름 걸고. 엄마는 그 말 한 번도 안 들어 줬잖아.' },
+    { t: '정숙 여사가 입을 꾹 다물었다. 현서는 고개를 돌렸다. 둘 다 눈가가 빨갰다.' },
+    { l: 'hero_x', who: 'hero', t: '(…이거 끼어들어도 되나?)' },
+    { choice: [
+      { t: '두 사람 사이에 조용히 꿀물 두 잔을 내민다', then: [
+        { aff: 6 },
+        { l: 'hero_n', who: 'hero', t: '…일단 앉으세요, 두 분 다. 약국 의자 아직 따뜻해요.' },
+        { who: 'hero', t: '어머님. 현서 씨가 새벽 4시 반에 나가는 거, 다 꿈 때문이래요. 버터 3초 차이까지 아는 사람이에요.' },
+        { who: 'hero', t: '현서 씨. 어머님이 약국 오실 때마다 제일 먼저 하는 얘기가 "우리 현서 손 괜찮은지"예요. 혈압약보다 먼저요.' },
+        { r: 'jeongsuk_n', who: 'jeongsuk', t: '…약사 양반, 그걸 왜 말해.' },
+        { r: 'hyunseo_b', who: 'hyunseo', t: '…엄마.' },
+      ] },
+      { t: '"어머님, 혈압 오르세요. 진정하세요"', then: [
+        { aff: 3 },
+        { r: 'jeongsuk_x', who: 'jeongsuk', t: '아이고, 맞다 혈압….' },
+        { r: 'hyunseo_n', who: 'hyunseo', t: '…엄마, 앉아. 약사님 말 들어.' },
+        { t: '두 사람의 목소리가 조금 낮아졌다.' },
+      ] },
+      { t: '"저… 셔터 내려도 될까요?"', then: [
+        { aff: 0 },
+        { r: 'jeongsuk_x', who: 'jeongsuk', t: '지금 그게 중요해?!' },
+        { r: 'hyunseo_x', who: 'hyunseo', t: '지금 그게 중요해요?!' },
+        { l: 'hero_x', who: 'hero', t: '(…처음으로 두 분 의견이 맞았다.)' },
+      ] },
+    ] },
+    { r: 'jeongsuk_n', who: 'jeongsuk', t: '…식당 할 거면, 엄마가 단골 1호 할 거야. 그건 알아 둬.' },
+    { r: 'hyunseo_s', who: 'hyunseo', t: '…응.' },
+    { t: '정숙 여사가 먼저 걸어갔다. 현서는 잠시 약국 앞에 남아 있었다.' },
+    { r: 'hyunseo_b', who: 'hyunseo', t: '약사님. 오늘… 고마워요. 우리 엄마랑 저, 원래 이렇게 말 못 해요.' },
+    { fx: 'heart' },
+    { l: 'hero_n', r: null, t: '가로등 아래, 모녀의 그림자가 천천히 가까워졌다.' },
+  ],
+
+  hs4: [
+    { cap: '4화', sub: '엄마가 갖다주래요' },
+    { bg: 'bg_closing', l: 'hero_n', r: null },
+    { t: '점심도 못 먹은 날. 마감 직전에 현서가 보자기를 들고 들어왔다.' },
+    { r: 'hyunseo_n', who: 'hyunseo', t: '…이거. 엄마가 갖다주래요.' },
+    { t: '보자기 안에는 3단 도시락. 계란말이, 갈비찜, 정갈한 나물, 그리고 작은 소스 병.' },
+    { l: 'hero_x', who: 'hero', t: '어머님이요? 이걸 다?' },
+    { r: 'hyunseo_x', who: 'hyunseo', t: '네! 엄마가! 저는 그냥 배달만!' },
+    { l: 'hero_n', who: 'hero', t: '…근데 이 소스 병에 "버터 3초 늦게"라고 적혀 있는데요.' },
+    { r: 'hyunseo_b', who: 'hyunseo', t: '…….' },
+    { r: 'hyunseo_x', who: 'hyunseo', t: '빨리 드세요! 식어요!', shake: true },
+    { t: '한 입 먹자마자, 말이 나오지 않았다.' },
+    { choice: [
+      { t: '"…엄마 밥 같아요. 근데 더 맛있어요"', then: [
+        { aff: 6 },
+        { r: 'hyunseo_b', who: 'hyunseo', t: '…그게 제일 듣고 싶은 말이었어요.' },
+        { r: 'hyunseo_n', who: 'hyunseo', t: '호텔 요리는 다들 맛있다고 하는데, 엄마 밥 같다고는 아무도 안 해 주거든요.' },
+      ] },
+      { t: '"이거 호텔 메뉴로 팔아도 되겠는데요?"', then: [
+        { aff: 3 },
+        { r: 'hyunseo_s', who: 'hyunseo', t: '호텔엔 안 팔아요. 나중에 내 식당 메뉴로 할 거예요.' },
+        { l: 'hero_s', who: 'hero', t: '그럼 첫 손님 예약할게요.' },
+      ] },
+      { t: '"갈비찜 나트륨이 좀…"', then: [
+        { aff: 0 },
+        { r: 'hyunseo_x', who: 'hyunseo', t: '…도시락 뺏는다?' },
+        { l: 'hero_x', who: 'hero', t: '아니에요! 완벽해요!' },
+      ] },
+    ] },
+    { r: 'hyunseo_n', who: 'hyunseo', t: '다음 주에 수셰프 발표 나요. 붙으면… 하루 쉬거든요.' },
+    { r: 'hyunseo_b', who: 'hyunseo', t: '시장 같이 갈래요? 재료 고르는 거, 생각보다 재밌어요.' },
+    { l: 'hero_s', who: 'hero', t: '좋아요. 대신 무거운 건 제가 들게요.' },
+    { fx: 'blush' },
+    { l: 'hero_s', r: null, t: '빈 도시락통을 돌려받으며 그녀는 조금 웃었다. 엄마 핑계는 끝까지 안 고쳤다.' },
+  ],
+
+  hs5: [
+    { cap: '5화', sub: '첫 휴일의 시장' },
+    { bg: 'bg_market', l: 'hero_n', r: null },
+    { t: '일요일 아침, 시장 입구. 현서가 손을 흔들었다. 쉬는 날인데도 조리복 차림 그대로였다.' },
+    { r: 'hyunseo_s', who: 'hyunseo', t: '약사님! 저 붙었어요. 수셰프!' },
+    { l: 'hero_s', who: 'hero', t: '축하해요! 역시 현서 씨!' },
+    { r: 'hyunseo_s', who: 'hyunseo', t: '오늘은 제가 쏠게요. 아니, 제가 요리할게요. 재료부터 골라요.' },
+    { t: '그녀는 생선 눈을 들여다보고, 토마토를 손끝으로 눌러 보고, 상인들과 웃으며 흥정했다.' },
+    { l: 'hero_n', who: 'hero', t: '(…박 과장보다 흥정 잘하네.)' },
+    { r: 'hyunseo_n', who: 'hyunseo', t: '약사님. 저 원래 연애 같은 거, 시간 낭비라고 생각했거든요.' },
+    { r: 'hyunseo_n', who: 'hyunseo', t: '새벽에 나가고 밤에 들어오고. 누굴 만날 틈이 없다고.' },
+    { r: 'hyunseo_b', who: 'hyunseo', t: '근데 약국 들르는 시간은 이상하게 맨날 생기더라고요.' },
+    { r: 'hyunseo_b', who: 'hyunseo', t: '…좋아해요. 엄마가 소개해 줘서가 아니라, 제가.' },
+    { choice: [
+      { t: '"저도요. 현서 씨 식당 첫 손님 말고, 평생 손님 할래요"', then: [
+        { aff: 10 },
+        { r: 'hyunseo_b', who: 'hyunseo', t: '…그거 프러포즈 아니죠? 너무 빠른데.' },
+        { l: 'hero_x', who: 'hero', t: '아, 아니 그게!' },
+        { r: 'hyunseo_s', who: 'hyunseo', t: '푸흡. 알았어요. 일단 오늘 저녁 손님부터.' },
+        { fx: 'heart' },
+      ] },
+      { t: '"저도 좋아해요. 버터 3초 늦게 넣는 사람"', then: [
+        { aff: 6 },
+        { r: 'hyunseo_s', who: 'hyunseo', t: '그게 뭐예요. …근데 좋다.' },
+        { fx: 'heart' },
+      ] },
+    ] },
+    { t: '그때, 건너편 전봇대 뒤에서 뽀글 파마 머리가 빼꼼 튀어나왔다.' },
+    { r: 'jeongsuk_s', who: 'jeongsuk', t: '됐다!! 됐어!!', shake: true },
+    { r: 'hyunseo_x', who: 'hyunseo', t: '엄마?! 언제부터 거기 있었어?!' },
+    { r: 'jeongsuk_s', who: 'jeongsuk', t: '처음부터! 생선 가게부터! 약사 양반, 이제 우리 사위… 아니 아니, 천천히 해!' },
+    { l: 'hero_s', r: 'hyunseo_b', t: '시장 사람들의 박수 소리 속에서, 현서가 손을 꼭 잡았다.' },
+    { cap: '♥ 현서 루트 완료', sub: '두 사람은 연인이 되었다' },
+  ],
+
+  // 약국을 옮길 때 (루트를 끝냈으면)
+  hsBye: [
+    { bg: 'bg_night', l: 'hero_n', r: 'hyunseo_n' },
+    { t: '이전 계약을 마친 밤. 현서가 약국 앞 벤치에 앉아 있었다.' },
+    { who: 'hero', t: '현서 씨. 저 더 큰 약국으로 옮겨요.' },
+    { r: 'hyunseo_s', who: 'hyunseo', t: '엄마한테 들었어요. 엄마가 단지 사람들한테 벌써 다 소문냈어요.' },
+    { r: 'hyunseo_n', who: 'hyunseo', t: '저도 할 말 있어요. 호텔 그만둬요. 작은 가게 자리 하나 계약했어요. 바닷가 동네에.' },
+    { l: 'hero_x', who: 'hero', t: '내 식당… 드디어요?' },
+    { r: 'hyunseo_s', who: 'hyunseo', t: '네. 약사님이 첫 손님 예약했잖아요. 그 약속은 꼭 지켜요.' },
+    { l: 'hero_n', who: 'hero', t: '현서 씨는 꼭 잘될 거예요. 손목은 쉬는 시간마다 풀어 주고요.' },
+    { r: 'hyunseo_b', who: 'hyunseo', t: '…끝까지 잔소리네. 그래서 좋았어요.' },
+    { r: 'jeongsuk_x', who: 'jeongsuk', t: '아이고오, 우리 사위 될 줄 알았는데!', shake: true },
+    { r: 'hyunseo_x', who: 'hyunseo', t: '엄마! 또 어디서 나타난 거야!' },
+    { fx: 'heart' },
+    { l: null, r: null, t: '세 사람의 웃음소리가 단지 안에 오래 울렸다. 각자의 꿈을 향해, 두 사람은 다른 길을 걸었다.' },
+  ],
+};
+
+// 영업 중 현서가 하는 짧은 말
+export const HYUNSEO_LINES = {
+  enter: '♥ 현서 씨가 왔어요!',
+  thanks: ['…고마워요. 손 좀 나아졌어요.', '역시 약사님 꼼꼼하네요', '출근 전에 들렀어요', '…또 올게요.'],
+  thanksDone: ['고마워요, 자기. 저녁에 뭐 해 줄까요?', '오늘도 수고해요♥', '엄마한텐 비밀이에요♥'],
+  gift: '…이거 저 주는 거예요? 엄마한텐 비밀로 할게요♥',
+  miss: '…바쁘시네. 출근 늦어서 가요',
+  soldOut: '없어요? …내일 또 올게요',
+  wrong: '…이거 아닌데요.',
+};
